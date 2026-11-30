@@ -3,8 +3,8 @@
    keeps network-first for pages/scripts (fresh deploys win), and caches the
    CDN libraries (jsDelivr) and web fonts after first use so PDF tools, the
    tour and the STT engine keep working without a connection once downloaded. */
-const CACHE = 'sfpv-1'
-const CDN_CACHE = 'sfpv-cdn-1'
+const CACHE = 'sfpv-2'
+const CDN_CACHE = 'sfpv-cdn-2'
 
 /* Everything the app needs to open and work offline. Bump the list when a file is renamed. */
 const SHELL = [
@@ -17,7 +17,7 @@ const SHELL = [
   '/StudyFlow-preview/2-sf-mindmap.js?v=1',
   '/StudyFlow-preview/3-sf-me.js?v=1',
   '/StudyFlow-preview/4-sf-driver.js?v=1',
-  '/StudyFlow-preview/sf-extras.js?v=6',
+  '/StudyFlow-preview/sf-extras.js?v=7',
   '/StudyFlow-preview/sf-review.js?v=1',
   '/StudyFlow-preview/sf-stt.js?v=4',
   '/StudyFlow-preview/sf-feedback.js?v=2',

@@ -137,7 +137,7 @@
         ['بطاقات المراجعة', 'بطاقات المراجعة', 'ولّد بطاقات من الـ PDF وراجعها بنظام التكرار المتباعد.'],
         ['الخرائط الذهنية', 'الخرائط الذهنية', 'حوّل الدرس لخريطة بصرية بمستويات.'],
         ['المراجعة الذكية', 'المراجعة الذكية', 'مراجعة مجدولة تلقائيًا: 1 و3 و7 و14 و30 يوم.'],
-        ['أدوات الصيني', 'أدوات الصيني', 'بطاقات HSK والنطق وترتيب كتابة الحروف الصينية.'],
+        ['الصينية', 'أدوات الصيني', 'بطاقات HSK والنطق وترتيب كتابة الحروف الصينية.'],
         ['جدول المذاكرة', 'جدول المذاكرة', 'خطط أسبوعك وسجّل مهامك على أيام الأسبوع.'],
         ['مؤقت التركيز', 'مؤقت التركيز', 'جلسات تركيز بنظام بومودورو مربوطة بمهامك.'],
         ['تقريري الأسبوعي', 'تقريري الأسبوعي', 'ملخص أسبوعك: وقت التركيز والإنجاز.'],
@@ -147,8 +147,6 @@
         if (e) steps.push({ element: e, popover: { title: s[1], description: s[2], side: pside } });
       });
     }
-    var search = document.querySelector('.sf-open-search');
-    if (search && search.offsetParent) steps.push({ element: search, popover: { title: 'البحث', description: 'ابحث في المهام والملفات والبطاقات وكل شيء من مكان واحد (Ctrl+K).', side: 'bottom' } });
     var bell = document.querySelector('.notification');
     if (bell && bell.offsetParent) steps.push({ element: bell, popover: { title: 'التنبيهات', description: 'تنبيهات المهام والمواعيد.', side: 'bottom' } });
     var search2 = document.querySelector('.sf-open-search');

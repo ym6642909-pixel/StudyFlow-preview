@@ -130,7 +130,10 @@
     var s = String(t || "").trim();
     if (!s || !looksLikeFile(s)) return s;
     var c = window.sfCleanTitle ? window.sfCleanTitle(s) : s.replace(/\.(pdf|docx?|txt|md)$/i, "");
-    return String(c || s).trim() || s;
+    c = String(c || s).trim() || s;
+    /* اسم ملف لاتيني بشرطات/نقط لسه زي ما هو: 2-physics-30-pages */
+    if (/^[A-Za-z0-9._-]+$/.test(c)) c = c.replace(/[-_.]+/g, " ").replace(/\s{2,}/g, " ").trim() || c;
+    return c;
   }
   window.sfCleanTitleLoose = cleanTitle;
 

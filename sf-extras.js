@@ -6,25 +6,35 @@
     confetti: 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js',
     driverJs: 'https://cdn.jsdelivr.net/npm/driver.js@1.14.0/dist/driver.js.iife.js',
     driverCss: 'https://cdn.jsdelivr.net/npm/driver.js@1.14.0/dist/driver.css',
-    comlink: 'https://cdn.jsdelivr.net/npm/comlink@4.4.2/dist/umd/comlink.min.js',
-    pdfLib: 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'
+    /* comlink + pdf-lib محليين في /vendor: الـ Web Worker بتحمّلهم بـ importScripts اللي
+       مش بتدعم integrity، فبدل ما تتحمّل من CDN من غير تحقق، بقت جزء من الموقع نفسه. */
+    comlink: '/StudyFlow-preview/vendor/comlink.min.js',
+    pdfLib: '/StudyFlow-preview/vendor/pdf-lib.min.js'
+  };
+  /* بصمات SRI للمكتبات اللي بتتحمّل من CDN: لو الملف اتغيّر عند المصدر المتصفح يرفض يشغّله. */
+  var SRI = {
+    confetti: 'sha384-JSZXO0kKYHTylAsDYTb+7Kg2eUyalm19b8Pydcdf8sQ1cCKYZr9lLahoKT9+LFY5',
+    driverJs: 'sha384-0fSBYDd+zN+yo/szH/rAT0tN30dPGCDcfyS9XXEQtz/tXLMqBh/ewu0KDMlZQKjQ',
+    driverCss: 'sha384-BJfO5/tOobs3YQKlK7AV19ilZxd21Hf8EaBcHREEzsJqlntNPqPWP27BSUqHQ45G'
   };
   var loaded = {};
-  function loadScript(url) {
+  function loadScript(url, sri) {
     if (loaded[url]) return loaded[url];
     loaded[url] = new Promise(function (res, rej) {
       var s = document.createElement('script');
       s.src = url; s.async = true;
+      if (sri) { s.integrity = sri; s.crossOrigin = 'anonymous'; }
       s.onload = function () { res(); };
       s.onerror = function () { delete loaded[url]; rej(new Error('تعذر تحميل مكتبة من الإنترنت. تأكد من الاتصال وجرّب تاني.')); };
       document.head.appendChild(s);
     });
     return loaded[url];
   }
-  function loadCss(url) {
+  function loadCss(url, sri) {
     if (document.querySelector('link[data-sf="' + url + '"]')) return;
     var l = document.createElement('link');
     l.rel = 'stylesheet'; l.href = url; l.setAttribute('data-sf', url);
+    if (sri) { l.integrity = sri; l.crossOrigin = 'anonymous'; }
     document.head.appendChild(l);
   }
   function el(tag, attrs, html) {
@@ -67,7 +77,7 @@
   function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function burst(big) {
     if (reduced()) return;
-    loadScript(V.confetti).then(function () {
+    loadScript(V.confetti, SRI.confetti).then(function () {
       if (!window.confetti) return;
       if (big) {
         window.confetti({ particleCount: 160, spread: 100, origin: { y: 0.6 }, zIndex: 100001 });
@@ -106,7 +116,7 @@
   }
   function navItem(text) {
     var items = document.querySelectorAll('.nav-item');
-    for (var i = 0; i < items.length; i++) if (items[i].textContent.trim().indexOf(text) >= 0 && onScreen(items[i])) return items[i];
+    for (var i = 0; i < items.length; i++) if (items[i].textContent.trim().indexOf(text) === 0 && onScreen(items[i])) return items[i];
     return null;
   }
   function sidebarOffscreen() {
@@ -120,42 +130,28 @@
     if (c) c.click();
   }
   function buildSteps() {
-    var steps = [{ popover: { title: 'أهلًا بيك في StudyFlow 👋', description: 'جولة على كل أقسام الموقع وأدواته، خطوة خطوة. تقدر تقفلها في أي وقت وتعيدها من زرار «؟ جولة».' } }];
+    var steps = [{ popover: { title: 'أهلًا بيك في StudyFlow 👋', description: 'جولة سريعة (أقل من دقيقة) تعرّفك على أهم الأدوات. تقدر تقفلها في أي وقت.' } }];
     var menu = document.querySelector('.mobile-menu');
-    var sideVisible = !!navItem('لوحة التحكم'), pside = 'bottom';
+    var sideVisible = !!navItem('لوحة التحكم'), pside = window.innerWidth < 700 ? 'bottom' : 'left';
     if (!sideVisible && menu && menu.offsetParent) {
       steps.push({ element: menu, popover: { title: 'القائمة', description: 'من هنا تفتح كل الأقسام: المهام، المساعد الذكي، مكتبة الملفات، البطاقات، الخرائط الذهنية، الاختبارات ومؤقت التركيز.', side: 'bottom' } });
     } else {
       [
-        ['لوحة التحكم', 'لوحة التحكم', 'ملخص يومك: المهام والتقدم وإحصائياتك.'],
+        ['لوحة التحكم', 'لوحة التحكم', 'ملخص يومك: المهام والتقدم.'],
         ['المساعد الذكي', 'المساعد الذكي', 'اسأل أي سؤال دراسي واحصل على شرح بالعربي.'],
-        ['مكتبة الملفات', 'مكتبة الملفات', 'ارفع محاضراتك PDF ولخّصها، وادمج أو اقتطع صفحات من أدوات PDF.'],
-        ['الملخصات والشروحات', 'الملخصات والشروحات', 'كل الملخصات المولّدة من ملفاتك في مكان واحد.'],
-        ['إنجازاتي', 'إنجازاتي', 'نقاطك ومستواك والشارات اللي جمعتها.'],
-        ['الاختبارات', 'الاختبارات', 'اختبر نفسك على المادة بأسئلة من ملفاتك.'],
-        ['بنك الأسئلة', 'بنك الأسئلة', 'كل الأسئلة اللي اتولدت، تراجعها أو تعيد استخدامها.'],
-        ['بطاقات المراجعة', 'بطاقات المراجعة', 'ولّد بطاقات من الـ PDF وراجعها بنظام التكرار المتباعد.'],
+        ['مكتبة الملفات', 'مكتبة الملفات', 'ارفع محاضراتك PDF ولخّصها، وادمج أو اقتطع صفحات من «أدوات PDF».'],
+        ['بطاقات المراجعة', 'بطاقات المراجعة', 'ولّد بطاقات من الـ PDF وراجعها بنظام التكرار الذكي.'],
         ['الخرائط الذهنية', 'الخرائط الذهنية', 'حوّل الدرس لخريطة بصرية بمستويات.'],
-        ['المراجعة الذكية', 'المراجعة الذكية', 'مراجعة مجدولة تلقائيًا: 1 و3 و7 و14 و30 يوم.'],
-        ['الصينية', 'أدوات الصيني', 'بطاقات HSK والنطق وترتيب كتابة الحروف الصينية.'],
-        ['جدول المذاكرة', 'جدول المذاكرة', 'خطط أسبوعك وسجّل مهامك على أيام الأسبوع.'],
-        ['مؤقت التركيز', 'مؤقت التركيز', 'جلسات تركيز بنظام بومودورو مربوطة بمهامك.'],
-        ['تقريري الأسبوعي', 'تقريري الأسبوعي', 'ملخص أسبوعك: وقت التركيز والإنجاز.'],
-        ['الإعدادات', 'الإعدادات', 'الثيم واللغة والنسخة الاحتياطية وإعدادات المساعد.']
+        ['الاختبارات', 'الاختبارات', 'اختبر نفسك على المادة.'],
+        ['مؤقت التركيز', 'مؤقت التركيز', 'جلسات تركيز بنظام بومودورو.']
       ].forEach(function (s) {
         var e = navItem(s[0]);
         if (e) steps.push({ element: e, popover: { title: s[1], description: s[2], side: pside } });
       });
     }
-    var bell = document.querySelector('.notification');
-    if (bell && bell.offsetParent) steps.push({ element: bell, popover: { title: 'التنبيهات', description: 'تنبيهات المهام والمواعيد.', side: 'bottom' } });
-    var search2 = document.querySelector('.sf-open-search');
-    if (search2 && search2.offsetParent) steps.push({ element: search2, popover: { title: 'البحث', description: 'ابحث في المهام والملفات والبطاقات وكل شيء من مكان واحد (Ctrl+K).', side: 'bottom' } });
-    var rev = document.querySelector('#sfr-panel');
-    if (rev && rev.offsetParent) steps.push({ element: rev, popover: { title: 'مراجعة سريعة', description: 'لما يبقى عندك ملخص مستحق مراجعة، بيتعرض هنا وممكن تبدأه بضغطة.', side: 'bottom' } });
-    var install = document.querySelector('#sf-install-btn, .install-btn');
-    if (install && install.offsetParent) steps.push({ element: install, popover: { title: 'ثبّت التطبيق', description: 'ثبّت StudyFlow على جهازك ويفتح من غير إنترنت.', side: 'top' } });
-    steps.push({ popover: { title: 'جاهز ✅', description: 'تقدر تعيد الجولة في أي وقت من زرار «؟ جولة» تحت على الشمال.' } });
+    var search = document.querySelector('.sf-open-search');
+    if (search && search.offsetParent) steps.push({ element: search, popover: { title: 'البحث', description: 'ابحث في المهام والملفات والبطاقات وكل شيء من مكان واحد (Ctrl+K).', side: 'bottom' } });
+    steps.push({ popover: { title: 'جاهز ✅', description: 'تقدر تعيد الجولة في أي وقت من زرار «؟» على الشاشة.' } });
     return steps;
   }
   function startTour() {
@@ -163,8 +159,8 @@
     var menuBtn = document.querySelector('.mobile-menu');
     if (sidebarOffscreen() && menuBtn) { menuBtn.click(); opened = true; }
     var have = window.driver && window.driver.js && window.driver.js.driver;
-    if (!have) loadCss(V.driverCss);
-    (have ? Promise.resolve() : loadScript(V.driverJs)).then(function () {
+    if (!have) loadCss(V.driverCss, SRI.driverCss);
+    (have ? Promise.resolve() : loadScript(V.driverJs, SRI.driverJs)).then(function () {
       return new Promise(function (r) { setTimeout(r, opened ? 450 : 0); });
     }).then(function () {
       var ns = window.driver && window.driver.js;

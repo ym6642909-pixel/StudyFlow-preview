@@ -5,7 +5,7 @@ The login and backup feature stays hidden until `sf-supabase-config.js` holds a 
 1. Create a free project at https://supabase.com (sign in with GitHub or Google).
 2. In the project, open SQL Editor and run the SQL below once.
 3. Authentication > Providers > Email: keep it enabled.
-4. Authentication > URL Configuration: set Site URL to `https://ym6642909-pixel.github.io/StudyFlow-preview/` and add the same address under Redirect URLs.
+4. Authentication > URL Configuration: set Site URL to `https://ym6642909-pixel.github.io/StudyFlow/` and add the same address under Redirect URLs.
 5. Google sign-in: create an OAuth client in Google Cloud Console (type Web application). Add the redirect URI shown on Supabase under Authentication > Providers > Google (it looks like `https://<project>.supabase.co/auth/v1/callback`). Paste the client ID and client secret into that Supabase page, and enable it.
 6. Project Settings > API: copy the Project URL and the `anon` public key. Never use or share the `service_role` key.
 

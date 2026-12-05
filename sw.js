@@ -1,10 +1,10 @@
-/* StudyFlow service worker — sfpv-1
+/* StudyFlow service worker — studyflow-v45
    v32: pre-caches the app shell on install so the app really opens offline,
    keeps network-first for pages/scripts (fresh deploys win), and caches the
    CDN libraries (jsDelivr) and web fonts after first use so PDF tools, the
    tour and the STT engine keep working without a connection once downloaded. */
-const CACHE = 'sfpv-4'
-const CDN_CACHE = 'sfpv-cdn-3'
+const CACHE = 'sfpv-v1a3a7a08'
+const CDN_CACHE = 'sfpv-cdn-v32'
 
 /* Everything the app needs to open and work offline. Bump the list when a file is renamed. */
 const SHELL = [
@@ -12,26 +12,34 @@ const SHELL = [
   '/StudyFlow-preview/index.html',
   '/StudyFlow-preview/manifest.webmanifest',
   '/StudyFlow-preview/index-B7ciIj_4.css',
-  '/StudyFlow-preview/sf-v2.css?v=1',
-  '/StudyFlow-preview/1-index-libs7.js?v=3',
-  '/StudyFlow-preview/2-sf-mindmap.js?v=1',
-  '/StudyFlow-preview/3-sf-me.js?v=1',
-  '/StudyFlow-preview/4-sf-driver.js?v=1',
-  '/StudyFlow-preview/sf-extras.js?v=8',
-  '/StudyFlow-preview/sf-export.js?v=1',
-  '/StudyFlow-preview/sf-review.js?v=1',
-  '/StudyFlow-preview/sf-stt.js?v=4',
-  '/StudyFlow-preview/sf-feedback.js?v=2',
-  '/StudyFlow-preview/sf-libs2.js?v=1',
-  '/StudyFlow-preview/sf-search2.js?v=3',
-  '/StudyFlow-preview/sf-update.js?v=2',
-  '/StudyFlow-preview/sf-supabase-config.js?v=1',
-  '/StudyFlow-preview/sf-supabase.js?v=1',
+  '/StudyFlow-preview/sf-dense.css?v=f090681e',
+  '/StudyFlow-preview/sf-theme.css?v=a6279c61',
+  '/StudyFlow-preview/1-index-libs7.js?v=6be3854c',
+  '/StudyFlow-preview/2-sf-mindmap.js?v=415b1b01',
+  '/StudyFlow-preview/3-sf-me.js?v=37005cef',
+  '/StudyFlow-preview/4-sf-driver.js?v=2f4ff4a8',
+  '/StudyFlow-preview/sf-data.js?v=c8bd0f8c',
+  '/StudyFlow-preview/sf-export.js?v=0b88195c',
+  '/StudyFlow-preview/sf-extras.js?v=2181ef6e',
+  '/StudyFlow-preview/sf-feedback.js?v=38febd95',
+  '/StudyFlow-preview/sf-install.js?v=31892ebd',
+  '/StudyFlow-preview/sf-libs2.js?v=6fa31872',
+  '/StudyFlow-preview/sf-math.js?v=0824735f',
+  '/StudyFlow-preview/sf-review.js?v=e1bc7a26',
+  '/StudyFlow-preview/sf-search2.js?v=e0f7bb3b',
+  '/StudyFlow-preview/sf-stt.js?v=36e2c3ab',
+  '/StudyFlow-preview/sf-summary.js?v=504e535b',
+  '/StudyFlow-preview/sf-supabase-config.js?v=ea3e67fc',
+  '/StudyFlow-preview/sf-supabase.js?v=4a05913f',
+  '/StudyFlow-preview/sf-theme.js?v=755362d8',
+  '/StudyFlow-preview/sf-update.js?v=11e25a05',
   '/StudyFlow-preview/pdf.worker.min-yatZIOMy.mjs',
-  '/StudyFlow-preview/assets/icon-180.png',
-  '/StudyFlow-preview/assets/icon-192.png',
-  '/StudyFlow-preview/assets/icon-512.png',
-  '/StudyFlow-preview/assets/icon.svg'
+  '/StudyFlow-preview/assets/icon-180.png?v=f6dcb661',
+  '/StudyFlow-preview/assets/icon-192.png?v=7a47e4a7',
+  '/StudyFlow-preview/assets/icon-512.png?v=d0111025',
+  '/StudyFlow-preview/assets/icon-maskable-192.png?v=d5d388b6',
+  '/StudyFlow-preview/assets/icon-maskable-512.png?v=ad96f175',
+  '/StudyFlow-preview/assets/icon.svg?v=2cf95ab9'
 ]
 
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com']

@@ -545,7 +545,7 @@
          والمعادلات. لو فشلت (نافذة متقفلة/طباعة مش متاحة) بنكمّل بالطريقة القديمة. */
       if (window.SFPrint) {
         var printed = false;
-        try { printed = window.SFPrint.print(row, pdfTitle, small ? small.textContent.trim() : ""); } catch (e) { printed = false; }
+        try { printed = await window.SFPrint.print(row, pdfTitle, small ? small.textContent.trim() : ""); } catch (e) { printed = false; }
         if (printed) {
           toast("اتفتحت نافذة الطباعة — اختار «حفظ كـ PDF» من قائمة الطابعات.");
           return { printed: true, pages: null };

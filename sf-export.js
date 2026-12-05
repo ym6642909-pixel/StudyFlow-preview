@@ -523,7 +523,8 @@
     var headEl = row.querySelector(".summary-head b");
     var title = headEl ? headEl.textContent.trim() : "ملخص";
     /* عنوان منضّف + قابل للتعديل قبل التصدير */
-    var suggested = window.sfCleanTitle ? window.sfCleanTitle(title) : title;
+    var suggested = window.sfCleanTitleLoose ? window.sfCleanTitleLoose(title)
+      : (window.sfCleanTitle ? window.sfCleanTitle(title) : title);
     var edited = await askTitle(suggested);
     if (edited === null) return null;
     var pdfTitle = String(edited || "").trim() || suggested || "ملخص";

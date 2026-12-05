@@ -53,8 +53,8 @@
   }
 
   function docHtml(title, subtitle, inner) {
-    var head = '<header class="sf-doc-head"><h1>' + esc(title) + "</h1>" +
-      (subtitle ? '<p class="sf-doc-sub">' + esc(subtitle) + "</p>" : "") + "</header>";
+    var head = '<header class="sf-doc-head"><h1 dir="auto">' + esc(title) + "</h1>" +
+      (subtitle ? '<p class="sf-doc-sub" dir="auto">' + esc(subtitle) + "</p>" : "") + "</header>";
     return "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\">" +
       "<title>" + esc(title) + "</title>" +
       "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
@@ -133,6 +133,8 @@
     try {
       var box = document.createElement("div");
       box.innerHTML = inner;
+      var hs = box.querySelectorAll("h1,h2,h3,h4,h5,h6");
+      for (var hi = 0; hi < hs.length; hi++) hs[hi].setAttribute("dir", "auto");
       var first = box.firstElementChild;
       while (first && !/^H[1-6]$/i.test(first.tagName) && first.nextElementSibling) {
         if (first.textContent && first.textContent.trim()) break;

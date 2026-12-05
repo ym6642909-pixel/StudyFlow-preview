@@ -549,6 +549,7 @@
         var sub = small ? small.textContent.trim() : "";
         if (window.sfCleanTitleLoose) {
           sub = sub.replace(/«([^»]+)»/g, function (m, inner) { return "«" + window.sfCleanTitleLoose(inner) + "»"; });
+          sub = sub.replace(/[A-Za-z0-9._\-]+\.pdf/gi, function (m) { return window.sfCleanTitleLoose(m); });
         }
         try { printed = await window.SFPrint.print(row, pdfTitle, sub); } catch (e) { printed = false; }
         if (printed) {

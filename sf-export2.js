@@ -53,13 +53,16 @@
   }
 
   function docHtml(title, subtitle, inner) {
-    var head = '<header class="sf-doc-head"><h1 dir="auto">' + esc(title) + "</h1>" +
+    /* لو الملخص فيه غلاف بطاقات، الغلاف نفسه هو الترويسة (زي ملف الفيزياء) */
+    var hasCover = /class="sfc-cover"/.test(String(inner || ""));
+    var head = hasCover ? "" :
+      '<header class="sf-doc-head"><h1 dir="auto">' + esc(title) + "</h1>" +
       (subtitle ? '<p class="sf-doc-sub" dir="auto">' + esc(subtitle) + "</p>" : "") + "</header>";
     return "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\">" +
       "<title>" + esc(title) + "</title>" +
       "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
       "<link rel=\"stylesheet\" href=\"" + KATEX_CSS + "\" crossorigin=\"anonymous\">" +
-      "<style>" + CSS + "</style></head><body>" + head +
+      "<style>" + CSS + (window.SFCards ? window.SFCards.css : "") + "</style></head><body>" + head +
       "<main class=\"summary-md\">" + inner + "</main></body></html>";
   }
 

@@ -189,10 +189,16 @@
       if (!md) return null;
       var clean = sfSanitizeSummary(src);
       clean = cleanHeadings(clean);
-      var p = protectMath(clean);
-      var html = md.render(p.text);
-      html = restoreMath(html, p.store);
-      return html;
+      var renderMd = function (text) {
+        var p = protectMath(text);
+        return restoreMath(md.render(p.text), p.store);
+      };
+      /* لو الملخص مكتوب ببلوكات ::: (ستايل البطاقات) نستخدم محوّل البطاقات */
+      if (window.SFCards && window.SFCards.hasBlocks(clean)) {
+        var carded = window.SFCards.render(clean, renderMd);
+        if (carded) return carded;
+      }
+      return renderMd(clean);
     } catch (e) {
       return null;
     }

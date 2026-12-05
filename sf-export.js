@@ -546,7 +546,11 @@
          والمعادلات. لو فشلت (نافذة متقفلة/طباعة مش متاحة) بنكمّل بالطريقة القديمة. */
       if (window.SFPrint) {
         var printed = false;
-        try { printed = await window.SFPrint.print(row, pdfTitle, small ? small.textContent.trim() : ""); } catch (e) { printed = false; }
+        var sub = small ? small.textContent.trim() : "";
+        if (window.sfCleanTitleLoose) {
+          sub = sub.replace(/«([^»]+)»/g, function (m, inner) { return "«" + window.sfCleanTitleLoose(inner) + "»"; });
+        }
+        try { printed = await window.SFPrint.print(row, pdfTitle, sub); } catch (e) { printed = false; }
         if (printed) {
           toast("اتفتحت نافذة الطباعة — اختار «حفظ كـ PDF» من قائمة الطابعات.");
           return { printed: true, pages: null };

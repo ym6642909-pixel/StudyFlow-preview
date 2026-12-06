@@ -676,12 +676,19 @@ html[data-sf-theme='dark'] .sfr-chip { background: #101012cc; color: #efeff1; }
 /* ---------- Ink on teal fills (dark mode): dark text, not white, for contrast ---------- */
 html[data-sf-theme='dark'] .brand-mark,
 html[data-sf-theme='dark'] .workspace-icon,
-html[data-sf-theme='dark'] .avatar,
-html[data-sf-theme='dark'] .top-avatar,
-html[data-sf-theme='dark'] .chip.active,
-html[data-sf-theme='dark'] .check.checked,
-html[data-sf-theme='dark'] .preset-btn.active,
-html[data-sf-theme='dark'] .chat-msg.user .chat-bubble,
 html[data-sf-theme='dark'] .map-node.root,
+html[data-sf-theme='dark'] .sfm-me .me-root .me-tpc,
+html[data-sf-theme='dark'] .sfr-btn:not(.sec) { color: #04110f !important; }
+html[data-sf-theme='dark'] .sfr-btn:not(.sec) svg,
+html[data-sf-theme='dark'] .sfr-btn:not(.sec) * { color: #04110f !important; }
+
+/* page refs inside the card paper: too dim at #9aa3b2 on white */
+html[data-sf-theme] .sfc-unit-ref { color: #6b7280; }
 
 html[data-sf-theme='dark'] ::selection { color: #ffffff; }
+
+/* header level chip: React writes color:#6e62d5 inline, too dim on dark */
+html[data-sf-theme='dark'] [style*="color: rgb(110, 98, 213)"] { color: #b9b3f0 !important; }
+
+/* card paper: hairline edge so white paper reads against the light page */
+html[data-sf-theme] .summary-md { box-shadow: 0 0 0 1px var(--sf-border); }

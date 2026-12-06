@@ -652,7 +652,7 @@ html[data-sf-theme='dark'] .sfm-me .map-container {
   --color: #e6e8f0 !important;
   --main-bgcolor: #222c42 !important;
   --main-color: #e6e8f0 !important;
-  --root-bgcolor: #8b7cf6 !important;
+  --root-bgcolor: #5b4fc4 !important;
   --root-color: #ffffff !important;
   background: #1c2538 !important;
 }
@@ -663,7 +663,7 @@ html[data-sf-theme='dark'] .sfm-bar input {
 }
 html[data-sf-theme='dark'] .sfm-seg { border-color: #3a4560; }
 html[data-sf-theme='dark'] .sfm-seg button { background: #1c2538; color: #cdd2dc; }
-html[data-sf-theme='dark'] .sfm-seg button.on { background: #8b7cf6; color: #ffffff; }
+html[data-sf-theme='dark'] .sfm-seg button.on { background: #5b4fc4; color: #ffffff; }
 html[data-sf-theme='dark'] .sfm-ctl button {
   background: #1c2538;
   color: #e6e8f0;
@@ -676,12 +676,12 @@ html[data-sf-theme='dark'] .sfm-me .me-tpc .text { color: inherit !important; }
 html[data-sf-theme='dark'] .sfm-info,
 html[data-sf-theme='dark'] .sfm-legend { color: #b3b8c4; }
 html[data-sf-theme='dark'] .sfr-node { background: #1c2538; color: #e6e8f0; }
-html[data-sf-theme='dark'] .sfr-node.root { background: #8b7cf6; color: #ffffff; }
+html[data-sf-theme='dark'] .sfr-node.root { background: #5b4fc4; color: #ffffff; }
 html[data-sf-theme='dark'] .sfr-sub { color: #cdd2dc; }
 html[data-sf-theme='dark'] .sfr-chip { background: #0b1220cc; color: #e6e8f0; }
 
 /* page refs inside the card paper: too dim at #9aa3b2 on white */
-html[data-sf-theme] .sfc-unit-ref { color: #6b7280; }
+html[data-sf-theme] .sfc-unit-ref { color: var(--sf-muted); }
 
 html[data-sf-theme='dark'] ::selection { color: #ffffff; }
 
@@ -690,3 +690,20 @@ html[data-sf-theme='dark'] [style*="color: rgb(110, 98, 213)"] { color: #bdb6ff 
 
 /* card paper: hairline edge so white paper reads against the light page */
 html[data-sf-theme] .summary-md { box-shadow: 0 0 0 1px var(--sf-border); }
+
+/* ---------- stage 2: focus ring, motion, UI type ---------- */
+html[data-sf-theme] :focus-visible {
+  outline: 3px solid var(--sf-ring);
+  outline-offset: 2px;
+}
+html[data-sf-theme] :focus:not(:focus-visible) { outline: none; }
+html[data-sf-theme] button, html[data-sf-theme] input,
+html[data-sf-theme] select, html[data-sf-theme] textarea { font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-sf-theme] *, html[data-sf-theme] *::before, html[data-sf-theme] *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

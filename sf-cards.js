@@ -85,7 +85,7 @@
     ".sfc-unit b{display:block;color:var(--sfc-deep,#1d4ed8);font-size:12.5px}" +
     ".sfc-unit i{font-style:normal;font-weight:800;color:var(--sfc,#2f6fed);display:block;margin:2px 0;direction:ltr}" +
     ".sfc-unit span{color:#6b7280;font-size:11px;direction:ltr;display:block;white-space:nowrap}" +
-    ".sfc-unit-ref{font-style:normal;color:#9aa3b2;font-size:10px;display:block;margin-top:2px}" +
+    ".sfc-unit-ref{font-style:normal;color:#6b7280;font-size:10px;display:block;margin-top:2px}" +
     /* جداول */
     ".summary-md table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0;background:#fff}" +
     ".summary-md th,.summary-md td{border:1px solid #e5e7ef;padding:6px 8px;text-align:right;vertical-align:middle}" +

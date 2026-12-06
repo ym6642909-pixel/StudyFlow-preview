@@ -3,7 +3,7 @@
    keeps network-first for pages/scripts (fresh deploys win), and caches the
    CDN libraries (jsDelivr) and web fonts after first use so PDF tools, the
    tour and the STT engine keep working without a connection once downloaded. */
-const CACHE = 'sfpv-v55c75423'
+const CACHE = 'sfpv-vfd66a389'
 const CDN_CACHE = 'sfpv-cdn-v32'
 
 /* Everything the app needs to open and work offline. Bump the list when a file is renamed. */

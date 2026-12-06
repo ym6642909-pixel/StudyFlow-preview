@@ -35,6 +35,7 @@
     "a{color:#1d4ed8;text-decoration:none}" +
     ".sf-tbl{overflow:visible!important;margin:8pt 0}" +
     "table{width:100%;border-collapse:collapse;font-size:10.5pt;break-inside:avoid;page-break-inside:avoid}" +
+    "thead{display:table-header-group}" +
     "th,td{border:1px solid #cbd5e1;padding:5pt 7pt;text-align:center;vertical-align:middle}" +
     "th{background:#eef2ff;font-weight:800}" +
     "tbody tr:nth-child(even) td{background:#f8fafc}" +

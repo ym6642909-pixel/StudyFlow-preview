@@ -19,9 +19,17 @@
   var CSS = "" +
     ".summary-md{background:#f7f8fc;color:#1e2a44;border-radius:16px;padding:16px 14px;line-height:1.95}" +
     /* الملخص ورقة فاتحة، فالنص يفضل غامق حتى لو التطبيق في الوضع الغامق */
-    ".summary-md p,.summary-md li,.summary-md td,.summary-md th,.summary-md blockquote{color:#333a4d}" +
-    ".summary-md h1,.summary-md h2,.summary-md h3,.summary-md h4,.summary-md h5{color:#182033}" +
-    ".summary-md strong{color:#111827}" +
+    ".summary-md p,.summary-md li,.summary-md td,.summary-md th,.summary-md blockquote{color:#333a4d!important}" +
+    ".summary-md h1,.summary-md h2,.summary-md h3,.summary-md h4,.summary-md h5{color:#182033!important}" +
+    ".summary-md strong{color:#111827!important}" +
+    ".summary-md .sfc-sec-title{color:var(--sfc-deep,#1d4ed8)!important}" +
+    ".summary-md .sfc-law-name{color:#1f2937!important}" +
+    ".summary-md .sfc-law-unit{color:#6b7280!important}" +
+    ".summary-md .sfc-box h4{color:#1f7a43!important}" +
+    ".summary-md .sfc-mistakes h4{color:#b3261e!important}" +
+    ".summary-md .sfc-chip{color:#4b3f8f!important}" +
+    ".summary-md .sfc-unit b{color:var(--sfc-deep,#1d4ed8)!important}" +
+    ".summary-md .sfc-unit i{color:var(--sfc,#2f6fed)!important}" +
     ".summary-md p{margin:0 0 7px}" +
     ".summary-md ul,.summary-md ol{margin:0 0 8px;padding-inline-start:20px}" +
     ".summary-md li{margin:0 0 4px}" +

@@ -3,7 +3,7 @@
    keeps network-first for pages/scripts (fresh deploys win), and caches the
    CDN libraries (jsDelivr) and web fonts after first use so PDF tools, the
    tour and the STT engine keep working without a connection once downloaded. */
-const CACHE = 'sfpv-vdb4ea2b6'
+const CACHE = 'sfpv-v16de201f'
 const CDN_CACHE = 'sfpv-cdn-v32'
 
 /* Everything the app needs to open and work offline. Bump the list when a file is renamed. */
@@ -18,10 +18,10 @@ const SHELL = [
   '/StudyFlow-preview/2-sf-mindmap.js?v=d41ab9a8',
   '/StudyFlow-preview/3-sf-me.js?v=37005cef',
   '/StudyFlow-preview/4-sf-driver.js?v=2f4ff4a8',
-  '/StudyFlow-preview/sf-cards.js?v=3de4c866',
+  '/StudyFlow-preview/sf-cards.js?v=68066e27',
   '/StudyFlow-preview/sf-data.js?v=c8bd0f8c',
   '/StudyFlow-preview/sf-export.js?v=12ac4b85',
-  '/StudyFlow-preview/sf-export2.js?v=d69c7975',
+  '/StudyFlow-preview/sf-export2.js?v=92446319',
   '/StudyFlow-preview/sf-extras.js?v=2181ef6e',
   '/StudyFlow-preview/sf-feedback.js?v=38febd95',
   '/StudyFlow-preview/sf-install.js?v=31892ebd',

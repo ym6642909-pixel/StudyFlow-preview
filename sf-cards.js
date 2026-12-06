@@ -18,6 +18,10 @@
 
   var CSS = "" +
     ".summary-md{background:#f7f8fc;color:#1e2a44;border-radius:16px;padding:16px 14px;line-height:1.95}" +
+    /* الملخص ورقة فاتحة، فالنص يفضل غامق حتى لو التطبيق في الوضع الغامق */
+    ".summary-md p,.summary-md li,.summary-md td,.summary-md th,.summary-md blockquote{color:#333a4d}" +
+    ".summary-md h1,.summary-md h2,.summary-md h3,.summary-md h4,.summary-md h5{color:#182033}" +
+    ".summary-md strong{color:#111827}" +
     ".summary-md p{margin:0 0 7px}" +
     ".summary-md ul,.summary-md ol{margin:0 0 8px;padding-inline-start:20px}" +
     ".summary-md li{margin:0 0 4px}" +
@@ -68,11 +72,12 @@
     ".sfc-pattern-title{font-weight:800;color:#1f2937;font-size:13px}" +
     ".sfc-pattern-body p{margin:2px 0 0;font-size:12.5px;color:#4b5563}" +
     /* شبكة بادئات/وحدات */
-    ".sfc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:6px 0 10px}" +
+    ".sfc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:6px 0 10px}" +
     ".sfc-unit{background:#fff;border:1px solid var(--sfc-line,#d5e2ff);border-radius:10px;text-align:center;padding:8px 6px;break-inside:avoid}" +
     ".sfc-unit b{display:block;color:var(--sfc-deep,#1d4ed8);font-size:12.5px}" +
     ".sfc-unit i{font-style:normal;font-weight:800;color:var(--sfc,#2f6fed);display:block;margin:2px 0;direction:ltr}" +
-    ".sfc-unit span{color:#6b7280;font-size:11px;direction:ltr;display:block}" +
+    ".sfc-unit span{color:#6b7280;font-size:11px;direction:ltr;display:block;white-space:nowrap}" +
+    ".sfc-unit-ref{font-style:normal;color:#9aa3b2;font-size:10px;display:block;margin-top:2px}" +
     /* جداول */
     ".summary-md table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0;background:#fff}" +
     ".summary-md th,.summary-md td{border:1px solid #e5e7ef;padding:6px 8px;text-align:right;vertical-align:middle}" +
@@ -130,6 +135,27 @@
     }
     flush();
     return out;
+  }
+
+  /* قيم صغيرة جوه بطاقات الوحدات: نحوّل LaTeX البسيط لرموز يونيكود بدل KaTeX */
+  var SUP = { "-": "\u207B", "0": "\u2070", "1": "\u00B9", "2": "\u00B2", "3": "\u00B3", "4": "\u2074", "5": "\u2075", "6": "\u2076", "7": "\u2077", "8": "\u2078", "9": "\u2079" };
+  function sup(str) {
+    var ok = true, out = "";
+    String(str).split("").forEach(function (ch) {
+      if (SUP[ch]) out += SUP[ch]; else ok = false;
+    });
+    return ok ? out : null;
+  }
+  function plainUnit(v) {
+    var t = String(v == null ? "" : v).trim();
+    t = t.replace(/\$+/g, "");
+    t = t.replace(/\\(?:mu|text\{?\}?|mathrm\{)/g, function (m) { return m.indexOf("mu") > -1 ? "\u03BC" : ""; });
+    t = t.replace(/\\Omega/g, "\u03A9").replace(/\\rho/g, "\u03C1").replace(/\\sigma/g, "\u03C3");
+    t = t.replace(/\\times/g, "\u00D7").replace(/\\cdot/g, "\u00B7").replace(/\\div/g, "\u00F7");
+    t = t.replace(/\^\{([^}]*)\}/g, function (m, g) { var u = sup(g); return u == null ? "^" + g : u; });
+    t = t.replace(/\^(-?[0-9])/g, function (m, g) { var u = sup(g); return u == null ? m : u; });
+    t = t.replace(/\{/g, "").replace(/\}/g, "").replace(/\s+/g, " ").trim();
+    return t;
   }
 
   function listHtml(body) {
@@ -202,8 +228,12 @@
         var cards = body.map(function (l) {
           var parts = String(l).replace(/^\s*[-*]\s*/, "").split("|").map(function (x) { return x.trim(); });
           if (parts.length < 2) return "";
-          return '<div class="sfc-unit"><b>' + inline(parts[0]) + "</b><i>" + inline(parts[1]) + "</i>" +
-            (parts[2] ? "<span>" + inline(parts[2]) + "</span>" : "") + "</div>";
+          var val = parts[2] || "", ref = "";
+          var mr = /\[\s*ص\s*([^\]]+)\]\s*$/.exec(val);
+          if (mr) { ref = mr[1].trim(); val = val.replace(mr[0], "").trim(); }
+          return '<div class="sfc-unit"><b>' + inline(parts[0]) + "</b><i>" + esc(plainUnit(parts[1])) + "</i>" +
+            (val ? "<span>" + esc(plainUnit(val)) + "</span>" : "") +
+            (ref ? '<em class="sfc-unit-ref">ص ' + esc(ref) + "</em>" : "") + "</div>";
         }).filter(Boolean);
         return cards.length ? '<div class="sfc-grid">' + cards.join("") + "</div>" : (md(body.join("\n")) || "");
       }
@@ -227,19 +257,23 @@
     pieces.push({ text: html.slice(last), head: null });
 
     function stripTags(s) { return String(s).replace(/<[^>]+>/g, "").trim(); }
+    function cleanPages(v) {
+      return String(v || "").replace(/[\[\]«»]/g, "").replace(/^\s*ص\s*/, "").replace(/\s+/g, " ").trim();
+    }
 
     out += pieces[0].text;
     for (var i = 1; i < pieces.length; i++) {
-      idx++;
-      var title = stripTags(pieces[i - 1].head);
+      var isPlain = /خريطة|فهرس|map|contents/i.test(stripTags(pieces[i - 1].head));
+      if (!isPlain) idx++;
+      var title = stripTags(pieces[i - 1].head).replace(/^القسم\s+\S+\s*[:：]\s*/, "").replace(/^\d+\s*[.)\-]\s*/, "");
       var pages = "";
       var mp = /^(.*?)[\s|·]*صفحات?\s*[:：]?\s*([0-9\u0660-\u0669\s\-–]+)$/.exec(title);
-      if (mp) { title = mp[1].trim(); pages = mp[2].trim(); }
+      if (mp) { title = mp[1].trim(); pages = cleanPages(mp[2]); }
       var body = pieces[i].text;
       var mp2 = /^\s*<p>\s*صفحات?\s*[:：]\s*([^<]+)<\/p>/.exec(body);
-      if (mp2 && !pages) { pages = mp2[1].trim(); body = body.slice(mp2[0].length); }
-      out += '<section class="sfc-sec" data-i="' + (idx % 6) + '">' +
-        '<div class="sfc-sec-head"><div class="sfc-badge">' + (idx + 1) + "</div>" +
+      if (mp2 && !pages) { pages = cleanPages(mp2[1]); body = body.slice(mp2[0].length); }
+      out += '<section class="sfc-sec' + (isPlain ? " sfc-sec-plain" : "") + '" data-i="' + (idx % 6) + '">' +
+        '<div class="sfc-sec-head">' + (isPlain ? "" : '<div class="sfc-badge">' + (idx + 1) + "</div>") +
         '<h2 class="sfc-sec-title">' + inline(title) + "</h2>" +
         (pages ? '<span class="sfc-pages">صفحات ' + esc(pages) + "</span>" : "") +
         "</div>" + body + "</section>";

@@ -1,9 +1,10 @@
-/* StudyFlow service worker — studyflow-v45
+/* StudyFlow service worker — studyflow-v46
+   v46: cache-bust + pre-cache sf-pro.js (StudyFlow Pro: a11y/notes/goal/backup).
    v32: pre-caches the app shell on install so the app really opens offline,
    keeps network-first for pages/scripts (fresh deploys win), and caches the
    CDN libraries (jsDelivr) and web fonts after first use so PDF tools, the
    tour and the STT engine keep working without a connection once downloaded. */
-const CACHE = 'sfpv-vfd66a389'
+const CACHE = 'sfpv-v7c3a9f2e'
 const CDN_CACHE = 'sfpv-cdn-v32'
 
 /* Everything the app needs to open and work offline. Bump the list when a file is renamed. */
@@ -37,6 +38,7 @@ const SHELL = [
   '/StudyFlow-preview/sf-supabase.js?v=4cb302f2',
   '/StudyFlow-preview/sf-theme.js?v=755362d8',
   '/StudyFlow-preview/sf-update.js?v=11e25a05',
+  '/StudyFlow-preview/sf-pro.js?v=7c3a9f2e',
   '/StudyFlow-preview/vendor/markdown-it.min.js?v=38c70a1e',
   '/StudyFlow-preview/pdf.worker.min-yatZIOMy.mjs',
   '/StudyFlow-preview/assets/icon-180.png?v=f6dcb661',
